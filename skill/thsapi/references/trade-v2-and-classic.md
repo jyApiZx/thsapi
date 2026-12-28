@@ -2,7 +2,7 @@
 
 交付库：`thsapi.dll`（`__stdcall`）。只支持 Windows。
 
-Alloc 和原函数在**同一份 DLL** 里，没有单独的 Alloc 包。**1.0.7.22 及以后**才导出 `FreeApiBuffer`、`QueryDataAlloc`、`SendOrderExAlloc`。网站最新版是 **1.0.7.37**，稳定版是 **1.0.7.25**，这两份都有 Alloc。旧包 **1.0.7.13 没有这些导出**（约 38 个函数），只能用 `QueryData`、`SendOrder`。不要让用户下载 `thsapi.com/downloads/thsapi_2.0.0_*.zip`，该地址无效；Python wheel 也不含 DLL。
+Alloc 和原函数在**同一份 DLL** 里，没有单独的 Alloc 包。**1.0.7.22 及以后**才导出 `FreeApiBuffer`、`QueryDataAlloc`、`SendOrderExAlloc`。网站最新版是 **1.0.7.38**，稳定版是 **1.0.7.25**，这两份都有 Alloc。旧包 **1.0.7.13 没有这些导出**（约 38 个函数），只能用 `QueryData`、`SendOrder`。不要让用户下载 `thsapi.com/downloads/thsapi_2.0.0_*.zip`，该地址无效；Python wheel 也不含 DLL。
 
 官网：https://thsapi.com/trade.html （Alloc 见 https://thsapi.com/trade.html#alloc ）  
 Python 用户请优先看 [python-sdk.md](python-sdk.md) 与 https://thsapi.com/python.html，不要手填登录参数。
@@ -32,6 +32,7 @@ int __stdcall Logon(
 ```
 
 - `Config` 只写需要的键，常见：`{"qs_id":90,"account_type":0}`；华泰客户号 `"account_type":"k"`。
+- 国密 SSL 站（Demo 标 `[SSL]`）：`Port` 用该站 SSL 端口，Config 加 `"transport":"gmssl"` 和 `sslcert_port`。普通站不要写这两项。不要手填，用 Demo「获取Config」或 `login_prefs.json`。
 - **模拟炒股**：`qs_id=356`，`trade.10jqka.com.cn:8002`，营业部 `48`；登录账号填手机号 / 同花顺账户 / 股东账户，**资金账号留空**。见 https://thsapi.com/sim.html
 - **信用账户（两融）**：登录账号 = `X` + **普通账户**资金账号；资金账号 / 交易账号 = **信用账户**资金账号（不加 X）；通讯密码一般留空。`login_prefs.json` 的 `isCredit` 为 true 时，示例与 Python SDK 会自动给登录账号加 `X`。完整说明见 https://thsapi.com/sim.html
 - 多数券商普通账户：资金账号 + 交易密码；通讯密码一般留空。
